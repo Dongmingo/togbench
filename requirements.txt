@@ -1,0 +1,6 @@
+# Scoring (Det4 scorer + Appearance). Versions used for the paper's scores.
+# Install torch for your CUDA from https://pytorch.org first if the default wheel does not fit.
+torch==2.11.0
+transformers==5.14.1
+pillow==12.2.0
+numpy==2.4.4

@@ -1,0 +1,35 @@
+{
+ "note": "real-real ceiling: the benchmark 500 REAL object crops vs the real reference bank (kNN-25), 7 classes",
+ "metric": "DINOv3-sat multiscale(32+48) kNN-25 dist-to-real",
+ "per_class": {
+  "airplane": {
+   "n": 497,
+   "appearance_dist": 0.8024
+  },
+  "bridge": {
+   "n": 507,
+   "appearance_dist": 0.8462
+  },
+  "storage-tank": {
+   "n": 532,
+   "appearance_dist": 0.8092
+  },
+  "ship": {
+   "n": 551,
+   "appearance_dist": 0.799
+  },
+  "swimming-pool": {
+   "n": 227,
+   "appearance_dist": 0.8499
+  },
+  "vehicle": {
+   "n": 1141,
+   "appearance_dist": 0.8558
+  },
+  "person": {
+   "n": 579,
+   "appearance_dist": 0.8144
+  }
+ },
+ "macro_mean": 0.8253
+}

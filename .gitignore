@@ -1,0 +1,4 @@
+scoring/reference/reference_features.npz
+weights/files/
+__pycache__/
+*.pyc

@@ -1,0 +1,136 @@
+diff --git a/src/flux/block.py b/src/flux/block.py
+index ef9b389..98b96dd 100644
+--- a/src/flux/block.py
++++ b/src/flux/block.py
+@@ -112,14 +112,24 @@ def attn_forward(
+         condition_n = cond_query.shape[2]
+         attention_mask[-condition_n:, :-condition_n] = False
+         attention_mask[:-condition_n, -condition_n:] = False
+-    if hasattr(attn, "c_factor"):
++    if hasattr(attn, "c_factor") or hasattr(attn, "c_cell_bias"):
+         attention_mask = torch.zeros(
+             query.shape[2], key.shape[2], device=query.device, dtype=query.dtype
+         )
+         condition_n = cond_query.shape[2]
+-        bias = torch.log(attn.c_factor[0])
+-        attention_mask[-condition_n:, :-condition_n] = bias
+-        attention_mask[:-condition_n, -condition_n:] = bias
++        if hasattr(attn, "c_factor"):
++            # CLAG condition gain x: +log x on condition keys (text/image queries)
++            # and on text/image keys (condition queries).
++            bias = torch.log(attn.c_factor[0])
++            attention_mask[-condition_n:, :-condition_n] = bias
++            attention_mask[:-condition_n, -condition_n:] = bias
++        if hasattr(attn, "c_cell_bias"):
++            # CLAG sub-token cell gain y: +log y on the condition keys of sub-token
++            # cells, from image queries only. Sequence is [text | image | condition]
++            # and image and condition have the same token count here.
++            attention_mask[-2 * condition_n : -condition_n, -condition_n:] += (
++                attn.c_cell_bias.to(attention_mask.device, attention_mask.dtype)[None, :]
++            )
+     hidden_states = F.scaled_dot_product_attention(
+         query, key, value, dropout_p=0.0, is_causal=False, attn_mask=attention_mask
+     )
+diff --git a/src/flux/clag.py b/src/flux/clag.py
+new file mode 100644
+index 0000000..dc23fb6
+--- /dev/null
++++ b/src/flux/clag.py
+@@ -0,0 +1,23 @@
++"""CLAG sub-token cell gain (TOGBench, Sec. 5.3)."""
++import math
++
++import torch
++
++
++def build_cell_bias(boxes, grid, gain, max_px=16.0, size=800):
++    """Additive log-bias, one entry per condition token (row-major grid x grid).
++
++    boxes: [[cx, cy, w, h, cls], ...] normalised by the image width.
++    A condition token covers a 16 px cell; every cell touched by a box whose
++    longer side is under `max_px` (pixels at `size`) gets log(gain), all other
++    cells get 0. Overlapping boxes assign, they do not add.
++    """
++    b = torch.zeros(grid, grid)
++    lg = math.log(gain)
++    for cx, cy, w, h, _ in boxes:
++        if max(w, h) * size >= max_px:
++            continue
++        r0 = max(0, int((cy - h / 2) * grid)); r1 = min(grid - 1, int((cy + h / 2) * grid))
++        c0 = max(0, int((cx - w / 2) * grid)); c1 = min(grid - 1, int((cx + w / 2) * grid))
++        b[r0 : r1 + 1, c0 : c1 + 1] = lg
++    return b.reshape(-1)
+diff --git a/src/flux/generate.py b/src/flux/generate.py
+index 96b65f1..576144f 100644
+--- a/src/flux/generate.py
++++ b/src/flux/generate.py
+@@ -79,6 +79,8 @@ def generate(
+     model_config: Optional[Dict[str, Any]] = {},
+     condition_scale: float = 1.0,
+     default_lora: bool = False,
++    cell_gain: float = 1.0,
++    cell_boxes: list = None,
+     **params: dict,
+ ):
+     model_config = model_config or get_config(config_path).get("model", {})
+@@ -86,7 +88,7 @@ def generate(
+         for name, module in pipeline.transformer.named_modules():
+             if not name.endswith(".attn"):
+                 continue
+-            module.c_factor = torch.ones(1, 1) * condition_scale
++            module.c_factor = (torch.ones(1, 1) * condition_scale).to(pipeline.device)
+ 
+     self = pipeline
+     (
+@@ -159,6 +161,14 @@ def generate(
+         lora_scale=lora_scale,
+     )
+ 
++    if cell_gain != 1:
++        from .clag import build_cell_bias
++
++        cell_bias = build_cell_bias(cell_boxes, height // 16, cell_gain, size=height)
++        for name, module in pipeline.transformer.named_modules():
++            if name.endswith(".attn"):
++                module.c_cell_bias = cell_bias.to(pipeline.device)
++
+     # 4. Prepare latent variables
+     num_channels_latents = self.transformer.config.in_channels // 4
+     latents, latent_image_ids = self.prepare_latents(
+@@ -289,6 +299,10 @@ def generate(
+             if not name.endswith(".attn"):
+                 continue
+             del module.c_factor
++    if cell_gain != 1:
++        for name, module in pipeline.transformer.named_modules():
++            if name.endswith(".attn"):
++                del module.c_cell_bias
+ 
+     if not return_dict:
+         return (image,)
+diff --git a/src/flux/transformer.py b/src/flux/transformer.py
+index 4ffa539..70f95fd 100644
+--- a/src/flux/transformer.py
++++ b/src/flux/transformer.py
+@@ -3,16 +3,18 @@ from diffusers.pipelines import FluxPipeline
+ from typing import List, Union, Optional, Dict, Any, Callable
+ from .block import block_forward, single_block_forward
+ from .lora_controller import enable_lora
+-from accelerate.utils import is_torch_version
+ from diffusers.models.transformers.transformer_flux import (
+     FluxTransformer2DModel,
+     Transformer2DModelOutput,
++    logger,
++)
++import numpy as np
++from diffusers.utils import (
+     USE_PEFT_BACKEND,
++    is_torch_version,
+     scale_lora_layers,
+     unscale_lora_layers,
+-    logger,
+ )
+-import numpy as np
+ 
+ 
+ def prepare_params(

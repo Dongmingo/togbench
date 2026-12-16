@@ -1,0 +1,49 @@
+# Layout-Weighted Loss, W=3 (paper Tables 1-2). Use ckpt/9000.
+# Paths are relative to the OminiControl checkout; prepare them with method/lwl/prepare_train_data.py.
+# Validation samples are for visual monitoring only.
+dtype: bfloat16
+flux_path: black-forest-labs/FLUX.1-dev
+model:
+  independent_condition: false
+train:
+  accumulate_grad_batches: 1
+  batch_size: 4
+  condition_type: bbox
+  dataloader_workers: 4
+  dataset:
+    image_dir: data/images
+    condition_dir: data/bbox_mask_class/train
+    caption_dir: data/captions/train
+    condition_size: [768, 768]
+    target_size: [768, 768]
+    drop_image_prob: 0.0
+    drop_text_prob: 0.0
+    limit: 0
+    position_scale: 1.0
+    roi_dilate: 0          # 16 px token grid, no dilation
+    train_ann: data/aitodv2_wo_xview_train.json
+    val_image_dir: data/images
+    val_condition_dir: data/bbox_mask_class/train
+    val_caption_dir: data/captions/train
+    val_num_samples: 2
+    val_seed: 42
+    val_steps: 28
+  gradient_checkpointing: true
+  lora_config:
+    init_lora_weights: gaussian
+    lora_alpha: 4
+    r: 4
+    target_modules: (.*x_embedder|.*(?<!single_)transformer_blocks\.[0-9]+\.norm1\.linear|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_k|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_q|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_v|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_out\.0|.*(?<!single_)transformer_blocks\.[0-9]+\.ff\.net\.2|.*single_transformer_blocks\.[0-9]+\.norm\.linear|.*single_transformer_blocks\.[0-9]+\.proj_mlp|.*single_transformer_blocks\.[0-9]+\.proj_out|.*single_transformer_blocks\.[0-9]+\.attn.to_k|.*single_transformer_blocks\.[0-9]+\.attn.to_q|.*single_transformer_blocks\.[0-9]+\.attn.to_v|.*single_transformer_blocks\.[0-9]+\.attn.to_out)
+  max_steps: 9000
+  optimizer:
+    params:
+      lr: 1
+      safeguard_warmup: true
+      use_bias_correction: true
+      weight_decay: 0.01
+    type: Prodigy
+  print_every_n_steps: 20
+  roi_weight: 3
+  sample_interval: 500
+  save_interval: 1000
+  save_path: runs/lwl_w3
