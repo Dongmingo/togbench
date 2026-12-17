@@ -65,7 +65,7 @@
   tr.best td { font-weight:700; }
   pre { background:#f5f5f5; padding:14px; border-radius:6px; overflow-x:auto; font-size:.85rem; }
   footer { color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); margin-top:48px; padding-top:16px; }
-  @media (max-width:760px) { h1 { font-size:1.6rem; } .teaser, .axes { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(2,1fr); } .qual { grid-template-columns:80px repeat(3,1fr); } }
+  @media (max-width:760px) { h1 { font-size:1.6rem; } .teaser, .axes { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(2,1fr); } .qual { grid-template-columns:80px repeat(3,1fr); } .wide { overflow-x:auto; } .wide img { min-width:640px; } }
 </style>
 </head>
 <body>
@@ -90,7 +90,7 @@
   <div class="teaser">
     <div>
       <img src="static/img/teaser_full.jpg" alt="A generated aerial image of a canal with houses and moored boats; a small yellow box marks a group of boats a few pixels wide." width="1200" height="1200">
-      <figcaption>A generated image that looks plausible as a whole. The yellow box marks the region zoomed on the right: each boat is about 12 px.</figcaption>
+      <figcaption>A generated image that looks plausible as a whole. The yellow box marks the region zoomed on the right: each boat is 12–15 px.</figcaption>
     </div>
     <div>
       <div class="objs">
@@ -136,13 +136,13 @@
 </div>
 
 <h3>Validation</h3>
-<figure>
+<figure class="wide">
   <img src="static/img/validation.png" alt="Two line charts. As JPEG, blur, noise and inpainting severity increase, Det4 falls from 100 and Appearance distance rises from 0.82." width="1600">
   <figcaption>Controlled degradations on 100 real scenes (supplementary Table S2): as severity grows, Det<sub>4</sub> falls and Appearance distance rises under every corruption. Layout perturbations mostly move the axis they target, and the ranking of all methods is the same under each detector alone.</figcaption>
 </figure>
 
 <h3>Why a new metric?</h3>
-<figure>
+<figure class="wide">
   <img src="static/img/metrics.png" alt="Bar charts over eight settings. CLIPScore stays between 0.244 and 0.260, including for a text-only model with no layout. Det4 ranges from 7.6 to 85.3." width="2200">
   <figcaption>Same eight settings (paper Table 1, five seeds). CLIPScore, computed on the whole image at 224 px, stays within 0.244–0.260 and rates the text-only model, which ignores the layout, as high as the best rows. Det<sub>4</sub> spans 7.6–85.3. Method rows are greyed: the point is how much each metric can tell apart.</figcaption>
 </figure>
