@@ -134,16 +134,16 @@
   .sc-ticks button { all:unset; cursor:pointer; padding:2px; } .sc-ticks button:hover, .sc-ticks button:focus-visible { color:var(--teal); text-decoration:underline; }
   .sc-note { color:var(--muted); font-size:.9rem; margin:10px 0 0; }
   /* before / after */
-  .ba-ctl { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--teal); margin:8px 0 12px; }
-  .ba-ctl input { flex:1; accent-color:var(--teal); }
-  .q7b { --p:50%; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
-  .q7b figure { margin:0; } .q7b figcaption { text-align:center; font-weight:700; color:var(--teal); margin:0 0 4px; }
-  .ba-box { position:relative; border-radius:6px; overflow:hidden; cursor:ew-resize; touch-action:pan-y; }
-  .ba-box img { display:block; width:100%; aspect-ratio:1; }
-  .ba-box img.top { position:absolute; inset:0; clip-path:inset(0 0 0 var(--p)); }
-  .ba-box .ln { position:absolute; top:0; bottom:0; left:var(--p); width:3px; margin-left:-1.5px; background:#fff; box-shadow:0 0 6px rgba(0,0,0,.5); }
-  .ba-box .tg { position:absolute; bottom:6px; font-size:.7rem; font-weight:700; background:rgba(14,20,22,.7); color:#fff; padding:1px 6px; border-radius:4px; }
-  @media (max-width:820px) { .sc-row { grid-template-columns:1fr 56px; } .sc-lab { grid-column:1 / -1; } .sc-ticks { font-size:.6rem; } .st-cap { font-size:.98rem; } .q7b { grid-template-columns:repeat(2,1fr); } }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
+  .tabs button { border:2px solid var(--teal); background:#fff; color:var(--teal); font:inherit; font-weight:600; padding:5px 12px; border-radius:999px; cursor:pointer; }
+  .tabs button small { font-weight:400; opacity:.75; }
+  .tabs button[aria-selected="true"] { background:var(--teal); color:#fff; }
+  .pair { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:3px; border-radius:6px; overflow:hidden; background:#fff; }
+  .pair img { display:block; width:100%; aspect-ratio:1; }
+  .pair .tg { position:absolute; bottom:6px; font-size:.7rem; font-weight:700; background:rgba(14,20,22,.7); color:#fff; padding:1px 6px; border-radius:4px; }
+  .pair .sz { position:absolute; top:6px; left:6px; font-size:.72rem; font-weight:700; background:rgba(255,255,255,.88); color:var(--ink); padding:1px 6px; border-radius:4px; }
+  .qg { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; }
+  @media (max-width:820px) { .sc-row { grid-template-columns:1fr 56px; } .sc-lab { grid-column:1 / -1; } .sc-ticks { font-size:.6rem; } .st-cap { font-size:.98rem; } .qg { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -288,10 +288,12 @@
   </div>
 </div>
 
-<h3>All seven classes, same layout <small style="color:var(--muted);font-weight:400">drag the slider or move over an image</small></h3>
-<div class="ba-ctl"><span>Baseline</span><input type="range" id="ba" min="0" max="100" value="50" aria-label="Divider between baseline and LWL + CLAG"><span>LWL + CLAG</span></div>
-<div class="q7b" id="q7b"><figure><figcaption>airplane</figcaption><div class="ba-box"><img src="static/img/q7_1_base.jpg" alt="baseline, airplane" loading="lazy"><img class="top" src="static/img/q7_1_ours.jpg" alt="LWL + CLAG, airplane" loading="lazy"><i class="ln"></i><span class="tg" style="left:6px">Baseline</span><span class="tg" style="right:6px">LWL + CLAG</span></div></figure><figure><figcaption>bridge</figcaption><div class="ba-box"><img src="static/img/q7_2_base.jpg" alt="baseline, bridge" loading="lazy"><img class="top" src="static/img/q7_2_ours.jpg" alt="LWL + CLAG, bridge" loading="lazy"><i class="ln"></i><span class="tg" style="left:6px">Baseline</span><span class="tg" style="right:6px">LWL + CLAG</span></div></figure><figure><figcaption>storage tank</figcaption><div class="ba-box"><img src="static/img/q7_3_base.jpg" alt="baseline, storage tank" loading="lazy"><img class="top" src="static/img/q7_3_ours.jpg" alt="LWL + CLAG, storage tank" loading="lazy"><i class="ln"></i><span class="tg" style="left:6px">Baseline</span><span class="tg" style="right:6px">LWL + CLAG</span></div></figure><figure><figcaption>ship</figcaption><div class="ba-box"><img src="static/img/q7_4_base.jpg" alt="baseline, ship" loading="lazy"><img class="top" src="static/img/q7_4_ours.jpg" alt="LWL + CLAG, ship" loading="lazy"><i class="ln"></i><span class="tg" style="left:6px">Baseline</span><span class="tg" style="right:6px">LWL + CLAG</span></div></figure><figure><figcaption>swimming pool</figcaption><div class="ba-box"><img src="static/img/q7_5_base.jpg" alt="baseline, swimming pool" loading="lazy"><img class="top" src="static/img/q7_5_ours.jpg" alt="LWL + CLAG, swimming pool" loading="lazy"><i class="ln"></i><span class="tg" style="left:6px">Baseline</span><span class="tg" style="right:6px">LWL + CLAG</span></div></figure><figure><figcaption>vehicle</figcaption><div class="ba-box"><img src="static/img/q7_6_base.jpg" alt="baseline, vehicle" loading="lazy"><img class="top" src="static/img/q7_6_ours.jpg" alt="LWL + CLAG, vehicle" loading="lazy"><i class="ln"></i><span class="tg" style="left:6px">Baseline</span><span class="tg" style="right:6px">LWL + CLAG</span></div></figure><figure><figcaption>person</figcaption><div class="ba-box"><img src="static/img/q7_7_base.jpg" alt="baseline, person" loading="lazy"><img class="top" src="static/img/q7_7_ours.jpg" alt="LWL + CLAG, person" loading="lazy"><i class="ln"></i><span class="tg" style="left:6px">Baseline</span><span class="tg" style="right:6px">LWL + CLAG</span></div></figure></div>
-<p class="key"><span><i class="chip" style="border-color:var(--ok)"></i>detected</span><span><i class="chip" style="border-color:var(--size)"></i>wrong size</span><span><i class="chip" style="border-color:var(--miss)"></i>not detected</span></p>
+<h3>All seven classes, same layouts <small style="color:var(--muted);font-weight:400">pick a class</small></h3>
+
+<div class="tabs" id="qtabs" role="tablist" aria-label="Object class"></div>
+<div class="qg" id="q7b"></div>
+<script type="application/json" id="qualdata">{"airplane":[[10,11],[15,15],[19,21],[35,22],[19,12],[17,11],[13,14],[15,17]],"bridge":[[11,20],[25,48],[17,45],[26,34],[10,28],[14,28],[10,28],[20,27],[22,20],[19,21]],"tank":[[11,13],[9,11],[8,9],[24,23],[16,15],[16,14],[19,24],[20,21],[17,15],[16,15]],"ship":[[11,29],[13,12],[14,12],[34,11],[19,7],[8,18],[10,16],[12,13],[8,10],[23,16]],"pool":[[14,16],[21,31],[14,29],[16,21],[26,18],[16,25],[14,23]],"vehicle":[[5,11],[12,8],[10,9],[6,8],[20,46],[17,22],[21,17],[20,10],[23,9],[6,13]],"person":[[12,22],[12,22],[10,19],[10,12],[4,12],[12,10],[10,22],[6,18]]}</script>
+<p class="key"><span><i class="chip" style="border-color:var(--ok)"></i>detected</span><span><i class="chip" style="border-color:var(--size)"></i>wrong size</span><span><i class="chip" style="border-color:var(--miss)"></i>not detected</span><span>Size label: layout box of the centre object, in the 800 px image.</span></p>
 
 <h3>Results</h3>
 <table>
@@ -443,15 +445,18 @@
   }
   scr.addEventListener('input', show); show();
 
-  /* ---- before / after ---- */
-  const grid = document.getElementById('q7b'), ba = document.getElementById('ba');
-  const setP = p => { grid.style.setProperty('--p', p + '%'); ba.value = p; };
-  ba.addEventListener('input', () => setP(+ba.value));
-  grid.querySelectorAll('.ba-box').forEach(box => {
-    const mv = e => { const r = box.getBoundingClientRect(); setP(Math.round(Math.min(100, Math.max(0, 100 * (e.clientX - r.left) / r.width)))); };
-    box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) mv(e); });
-    box.addEventListener('pointerdown', mv);
-  });
+  /* ---- qual gallery, one class at a time ---- */
+  const Q = JSON.parse(document.getElementById('qualdata').textContent);
+  const grid = document.getElementById('q7b'), tabs = document.getElementById('qtabs');
+  function showCls(cls) {
+    [...tabs.children].forEach(b => b.setAttribute('aria-selected', b.dataset.c === cls));
+    grid.innerHTML = Q[cls].map((wh, n) => `<div class="pair"><img src="static/img/qual/${cls}_${n}_base.jpg" alt="baseline, ${cls} ${n + 1}" loading="lazy">` +
+      `<img src="static/img/qual/${cls}_${n}_ours.jpg" alt="LWL + CLAG, ${cls} ${n + 1}" loading="lazy">` +
+      `<span class="sz">${wh[0]}×${wh[1]} px</span><span class="tg" style="left:6px">Baseline</span><span class="tg" style="left:calc(50% + 6px)">Ours</span></div>`).join('');
+  }
+  Object.keys(Q).forEach(c => { const b = document.createElement('button'); b.dataset.c = c; b.setAttribute('role', 'tab');
+    b.innerHTML = `${c} <small>${Q[c].length}</small>`; b.onclick = () => showCls(c); tabs.appendChild(b); });
+  showCls('airplane');
 })();
 
 </script>
