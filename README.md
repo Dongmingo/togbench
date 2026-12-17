@@ -33,14 +33,14 @@ Axis columns are severities (0 = as good as real, lower is better). Det4: higher
 
 | Method | Pres. ↓ | Loc. ↓ | Class ↓ | Size ↓ | **Det4 ↑** | **Appearance ↓** |
 |---|---|---|---|---|---|---|
-| FLUX.1-dev (text-only) | 0.969 | 0.775 | 0.672 | 0.730 | 7.62 ± 0.42 | 1.005 ± 0.003 |
-| + layout, guidance 1.0 | 0.723 | 0.198 | 0.225 | 0.186 | 59.75 ± 0.65 | 0.931 ± 0.002 |
-| + layout, guidance 3.5 (default) | 0.356 | 0.172 | 0.334 | 0.203 | 72.19 ± 0.27 | 0.886 ± 0.001 |
-| + layout, guidance 6.0 | 0.372 | 0.180 | 0.354 | 0.218 | 70.66 ± 0.87 | 0.894 ± 0.001 |
-| + layout, 2× inference resolution | 0.315 | 0.145 | 0.296 | 0.181 | 75.43 ± 0.64 | 0.902 ± 0.001 |
-| Ours (CLAG, x=1.5, y=1.2) | 0.304 | 0.119 | 0.174 | 0.144 | 80.14 ± 1.00 | 0.885 ± 0.001 |
-| Ours (Layout-Weighted Loss, W=3) | 0.188 | 0.135 | 0.089 | 0.141 | 81.14 ± 0.63 | 0.887 ± 0.002 |
-| Ours (CLAG + Layout-Weighted Loss, x=1.2, y=1.8) | 0.146 | 0.092 | 0.075 | 0.104 | **85.34 ± 0.66** | 0.887 ± 0.002 |
+| FLUX.1-dev (text-only) | 0.969 | 0.775 | 0.672 | 0.730 | 7.62&nbsp;±&nbsp;0.42 | 1.005&nbsp;±&nbsp;0.003 |
+| + layout, guidance 1.0 | 0.723 | 0.198 | 0.225 | 0.186 | 59.75&nbsp;±&nbsp;0.65 | 0.931&nbsp;±&nbsp;0.002 |
+| + layout, guidance 3.5 (default) | 0.356 | 0.172 | 0.334 | 0.203 | 72.19&nbsp;±&nbsp;0.27 | 0.886&nbsp;±&nbsp;0.001 |
+| + layout, guidance 6.0 | 0.372 | 0.180 | 0.354 | 0.218 | 70.66&nbsp;±&nbsp;0.87 | 0.894&nbsp;±&nbsp;0.001 |
+| + layout, 2× inference resolution | 0.315 | 0.145 | 0.296 | 0.181 | 75.43&nbsp;±&nbsp;0.64 | 0.902&nbsp;±&nbsp;0.001 |
+| Ours (CLAG, x=1.5, y=1.2) | 0.304 | 0.119 | 0.174 | 0.144 | 80.14&nbsp;±&nbsp;1.00 | 0.885&nbsp;±&nbsp;0.001 |
+| Ours (Layout-Weighted Loss, W=3) | 0.188 | 0.135 | 0.089 | 0.141 | 81.14&nbsp;±&nbsp;0.63 | 0.887&nbsp;±&nbsp;0.002 |
+| Ours (CLAG + Layout-Weighted Loss, x=1.2, y=1.8) | 0.146 | 0.092 | 0.075 | 0.104 | **85.34&nbsp;±&nbsp;0.66** | 0.887&nbsp;±&nbsp;0.002 |
 
 Det4 and Appearance are two separate scores; do not average them.
 
