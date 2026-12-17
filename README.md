@@ -3,7 +3,7 @@
 **Chanhwi Jeong\*, Dongmin You\*, Seungwook Kim** (GenGenAI, South Korea) — WACV 2027
 \* equal contribution
 
-[Project page](https://dongmingo.github.io/togbench/) · [Paper (TODO)] · [Weights on Hugging Face](https://huggingface.co/Dongmingo/togbench)
+[Project page](https://dongmingo.github.io/togbench/) · [Paper (arXiv)](https://arxiv.org/abs/2611.23840) · [Weights on Hugging Face](https://huggingface.co/Dongmingo/togbench)
 
 ## Abstract
 
